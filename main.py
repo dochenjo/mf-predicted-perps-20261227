@@ -5,6 +5,8 @@ Live trading runs on your own infrastructure using starter/python/main.py or sta
 this sandbox runs with no network and env_secrets: false.
 """
 
+# DoChen Steady Perps entrypoint: hands the sandbox its PREDICTED.json manifest;
+# the vol-targeted trend engine itself lives in python/main.py and trades live.
 from __future__ import annotations
 
 import os
@@ -27,5 +29,7 @@ def main() -> int:
     return 0
 
 
+# Revision pass (27 Dec 2026): entrypoint annotated so the sandbox handoff
+# is self-describing; behaviour unchanged, manifest copy stays byte-exact.
 if __name__ == "__main__":
     raise SystemExit(main())
